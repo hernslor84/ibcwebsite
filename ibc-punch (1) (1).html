@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="manifest" href="data:application/json,%7B%22name%22%3A%22IBC%20PUNCH%22%2C%22short_name%22%3A%22IBC%20PUNCH%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%220a0f2e%22%2C%22theme_color%22%3A%221a3fd4%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk%2BM9QDwADhgGAWjR9awAAAABJRU5ErkJggg%3D%3D%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D">
+<meta name="theme-color" content="#1a3fd4">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IBC PUNCH">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBC PUNCH</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #0a0f2e; color: #fff; min-height: 100vh; }
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: linear-gradient(rgba(45,110,247,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45,110,247,0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none; z-index: 0;
+}
+.wrap { position: relative; z-index: 1; }
+
+/* LOGIN */
+#scLogin {
+  min-height: 100vh; display: flex;
+  align-items: center; justify-content: center; padding: 20px;
+}
+.card {
+  background: rgba(10,15,60,0.92);
+  border: 1px solid rgba(100,150,255,0.22);
+  border-radius: 20px; padding: 36px 28px;
+  width: 100%; max-width: 390px;
+  box-shadow: 0 0 50px rgba(45,110,247,0.18);
+}
+.logoBox { text-align: center; margin-bottom: 16px; }
+.appTitle { font-size: 1.9rem; font-weight: 900; letter-spacing: 6px; text-align: center; margin-bottom: 4px; }
+.appSub { text-align: center; font-size: 0.72rem; color: #8da4cc; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 24px; }
+.roleTabs { display: flex; background: rgba(255,255,255,0.04); border: 1px solid rgba(100,150,255,0.2); border-radius: 10px; padding: 3px; margin-bottom: 22px; gap: 3px; }
+.rTab { flex: 1; padding: 10px; border: none; border-radius: 8px; background: transparent; color: #8da4cc; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.rTab.on { background: #1a3fd4; color: #fff; }
+.fLabel { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; color: #8da4cc; text-transform: uppercase; margin-bottom: 6px; display: block; }
+.fInput { width: 100%; padding: 12px 15px; background: rgba(255,255,255,0.05); border: 1px solid rgba(100,150,255,0.2); border-radius: 9px; color: #fff; font-size: 1rem; outline: none; margin-bottom: 14px; transition: border-color 0.2s; }
+.fInput:focus { border-color: #2d6ef7; }
+.fInput.center { letter-spacing: 3px; text-align: center; }
+.pinDots { display: flex; justify-content: center; gap: 11px; margin-bottom: 18px; }
+.dot { width: 15px; height: 15px; border-radius: 50%; border: 2px solid #1a3fd4; background: transparent; transition: all 0.15s; }
+.dot.on { background: #2d6ef7; border-color: #2d6ef7; box-shadow: 0 0 8px rgba(45,110,247,0.5); }
+.numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.nk { padding: 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(100,150,255,0.2); border-radius: 10px; color: #fff; font-size: 1.25rem; font-weight: 700; cursor: pointer; text-align: center; transition: all 0.12s; user-select: none; }
+.nk:active { transform: scale(0.93); background: rgba(45,110,247,0.3); }
+.nkC { font-size: 0.78rem; color: #ef4444; border-color: rgba(239,68,68,0.3); }
+.nkD { font-size: 0.85rem; color: #8da4cc; }
+.btnMain { width: 100%; padding: 13px; background: linear-gradient(135deg, #1a3fd4, #2d6ef7); border: none; border-radius: 10px; color: #fff; font-size: 0.95rem; font-weight: 700; letter-spacing: 3px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 16px rgba(45,110,247,0.3); }
+.btnMain:hover { transform: translateY(-2px); }
+.errMsg { text-align: center; color: #ef4444; font-size: 0.78rem; min-height: 18px; margin-top: 8px; letter-spacing: 1px; }
+
+/* TEACHER */
+#scTeacher { display: none; min-height: 100vh; padding: 16px; }
+.topBar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+.topL { display: flex; align-items: center; gap: 11px; }
+.siteLabel { font-size: 0.95rem; font-weight: 700; letter-spacing: 3px; color: #4d8fff; }
+.clock { font-family: monospace; font-size: 0.95rem; color: #f0c040; letter-spacing: 2px; }
+.wCard { background: linear-gradient(135deg, rgba(13,31,107,0.8), rgba(26,63,212,0.4)); border: 1px solid rgba(45,110,247,0.3); border-radius: 16px; padding: 22px 26px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.tName { font-size: 1.6rem; font-weight: 700; letter-spacing: 2px; }
+.tSubj { font-size: 0.83rem; color: #4d8fff; margin-top: 3px; }
+.badge { padding: 6px 16px; border-radius: 50px; font-size: 0.82rem; font-weight: 700; letter-spacing: 2px; }
+.bIn { background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.4); color: #22c55e; }
+.bOut { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.4); color: #ef4444; }
+.punchRow { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-bottom: 18px; }
+.pBtn { padding: 20px 10px; border: none; border-radius: 15px; font-size: 1.05rem; font-weight: 700; letter-spacing: 2px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.pBtn .ico { font-size: 1.7rem; }
+.pBtnIn { background: rgba(34,197,94,0.1); border: 2px solid rgba(34,197,94,0.4); color: #22c55e; }
+.pBtnIn:hover:not(:disabled) { background: rgba(34,197,94,0.22); box-shadow: 0 0 22px rgba(34,197,94,0.22); transform: translateY(-2px); }
+.pBtnOut { background: rgba(239,68,68,0.1); border: 2px solid rgba(239,68,68,0.4); color: #ef4444; }
+.pBtnOut:hover:not(:disabled) { background: rgba(239,68,68,0.22); box-shadow: 0 0 22px rgba(239,68,68,0.22); transform: translateY(-2px); }
+.pBtn:disabled { opacity: 0.35; cursor: not-allowed; }
+.hCard { background: rgba(255,255,255,0.05); border: 1px solid rgba(100,150,255,0.2); border-radius: 15px; padding: 18px; margin-bottom: 16px; }
+.secTitle { font-size: 0.82rem; font-weight: 700; letter-spacing: 3px; color: #8da4cc; text-transform: uppercase; margin-bottom: 13px; }
+.pRec { display: flex; justify-content: space-between; align-items: center; padding: 10px 13px; background: rgba(255,255,255,0.03); border-radius: 8px; margin-bottom: 6px; border-left: 3px solid transparent; }
+.recIn { border-left-color: #22c55e; }
+.recOut { border-left-color: #ef4444; }
+.recType { font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; }
+.recTime { font-family: monospace; font-size: 0.85rem; color: #8da4cc; }
+.recDur { font-size: 0.72rem; color: #f0c040; }
+.btnSm { width: 100%; padding: 11px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 9px; color: #8da4cc; font-size: 0.8rem; letter-spacing: 2px; cursor: pointer; transition: all 0.2s; }
+.btnSm:hover { background: rgba(239,68,68,0.1); color: #ef4444; border-color: rgba(239,68,68,0.3); }
+.motivCard { border-radius: 13px; padding: 16px 18px; margin-bottom: 16px; }
+.mFel { background: rgba(240,192,64,0.11); border: 1px solid rgba(240,192,64,0.35); }
+.mEnc { background: rgba(45,110,247,0.11); border: 1px solid rgba(45,110,247,0.35); }
+.mMer { background: rgba(34,197,94,0.11); border: 1px solid rgba(34,197,94,0.35); }
+.mAve { background: rgba(249,115,22,0.11); border: 1px solid rgba(249,115,22,0.35); }
+.mCus { background: rgba(100,100,200,0.11); border: 1px solid rgba(100,100,200,0.35); }
+.mFrom { font-size: 0.67rem; letter-spacing: 2px; opacity: 0.6; margin-bottom: 5px; text-transform: uppercase; }
+.mTxt { font-size: 0.92rem; line-height: 1.6; font-style: italic; }
+.mDis { margin-top: 11px; font-size: 0.7rem; color: #8da4cc; cursor: pointer; background: none; border: none; letter-spacing: 1px; }
+
+/* ADMIN */
+#scAdmin { display: none; min-height: 100vh; padding: 16px; max-width: 1060px; margin: 0 auto; }
+.adminHdr { display: flex; align-items: center; gap: 13px; margin-bottom: 26px; flex-wrap: wrap; }
+.adminTitle { font-size: 1.45rem; font-weight: 700; letter-spacing: 4px; color: #f0c040; }
+.statRow { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 11px; margin-bottom: 22px; }
+.statCard { background: rgba(255,255,255,0.05); border: 1px solid rgba(100,150,255,0.2); border-radius: 12px; padding: 16px; text-align: center; }
+.statNum { font-size: 1.9rem; font-weight: 700; color: #4d8fff; }
+.statLbl { font-size: 0.68rem; color: #8da4cc; letter-spacing: 2px; text-transform: uppercase; margin-top: 3px; }
+.tabRow { display: flex; gap: 7px; margin-bottom: 22px; flex-wrap: wrap; }
+.aTab { padding: 8px 18px; border: 1px solid rgba(100,150,255,0.2); border-radius: 9px; background: transparent; color: #8da4cc; font-size: 0.78rem; font-weight: 600; letter-spacing: 1px; cursor: pointer; transition: all 0.2s; text-transform: uppercase; }
+.aTab.on { background: rgba(240,192,64,0.12); border-color: #f0c040; color: #f0c040; }
+.panel { background: rgba(255,255,255,0.05); border: 1px solid rgba(100,150,255,0.2); border-radius: 15px; padding: 20px; margin-bottom: 20px; }
+.addForm { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 9px; margin-bottom: 7px; align-items: end; }
+@media (max-width: 580px) { .addForm { grid-template-columns: 1fr; } }
+.fWrap { display: flex; flex-direction: column; gap: 5px; }
+.iSm { padding: 10px 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(100,150,255,0.2); border-radius: 8px; color: #fff; font-size: 0.86rem; outline: none; width: 100%; transition: border-color 0.2s; }
+.iSm:focus { border-color: #2d6ef7; }
+.btnAdd { padding: 10px 18px; background: linear-gradient(135deg, #1a3fd4, #2d6ef7); border: none; border-radius: 8px; color: #fff; font-size: 0.88rem; font-weight: 700; letter-spacing: 2px; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
+.btnAdd:hover { box-shadow: 0 4px 13px rgba(45,110,247,0.35); }
+.tTable { width: 100%; border-collapse: collapse; }
+.tTable th { text-align: left; padding: 8px 10px; font-size: 0.67rem; letter-spacing: 2px; color: #8da4cc; text-transform: uppercase; border-bottom: 1px solid rgba(100,150,255,0.2); }
+.tTable td { padding: 11px 10px; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 0.84rem; }
+.tTable tr:last-child td { border-bottom: none; }
+.tTable tr:hover td { background: rgba(255,255,255,0.02); }
+.pinBadge { font-family: monospace; background: rgba(45,110,247,0.13); border: 1px solid rgba(45,110,247,0.27); padding: 3px 8px; border-radius: 5px; font-size: 0.9rem; letter-spacing: 3px; color: #4d8fff; }
+.pill { display: inline-block; background: rgba(45,110,247,0.1); border: 1px solid rgba(45,110,247,0.22); border-radius: 4px; padding: 2px 5px; font-size: 0.69rem; color: #4d8fff; margin: 2px 2px 2px 0; }
+.tagIn { font-size: 0.67rem; background: rgba(34,197,94,0.13); border: 1px solid rgba(34,197,94,0.3); color: #22c55e; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+.tagOut { font-size: 0.67rem; background: rgba(239,68,68,0.13); border: 1px solid rgba(239,68,68,0.3); color: #ef4444; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+.btnDel { padding: 4px 10px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.27); border-radius: 5px; color: #ef4444; font-size: 0.7rem; cursor: pointer; }
+.btnDel:hover { background: rgba(239,68,68,0.22); }
+.btnCpy { padding: 4px 8px; background: rgba(240,192,64,0.1); border: 1px solid rgba(240,192,64,0.27); border-radius: 5px; color: #f0c040; font-size: 0.68rem; cursor: pointer; margin-right: 5px; }
+.btnCpy:hover { background: rgba(240,192,64,0.2); }
+.addSub { font-size: 0.65rem; color: #4d8fff; cursor: pointer; opacity: 0.55; margin-top: 3px; display: inline-block; }
+.addSub:hover { opacity: 1; text-decoration: underline; }
+.logFilters { display: flex; gap: 8px; margin-bottom: 13px; flex-wrap: wrap; }
+.logFi { padding: 8px 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(100,150,255,0.2); border-radius: 8px; color: #fff; font-size: 0.82rem; outline: none; flex: 1; min-width: 120px; }
+.logHdr { display: grid; grid-template-columns: 1.2fr 0.8fr 1fr 0.8fr 0.5fr; gap: 9px; padding: 6px 12px; margin-bottom: 3px; }
+.logHdr span { font-size: 0.65rem; letter-spacing: 2px; color: #8da4cc; }
+.logRow { display: grid; grid-template-columns: 1.2fr 0.8fr 1fr 0.8fr 0.5fr; gap: 9px; align-items: center; padding: 9px 12px; border-radius: 8px; margin-bottom: 5px; font-size: 0.81rem; }
+.logRow:nth-child(odd) { background: rgba(255,255,255,0.02); }
+.logIn { font-family: monospace; color: #22c55e; }
+.logOut { font-family: monospace; color: #ef4444; }
+.mHistItem { padding: 12px 14px; border-radius: 9px; margin-bottom: 7px; background: rgba(255,255,255,0.03); border-left: 3px solid rgba(240,192,64,0.4); display: flex; justify-content: space-between; align-items: flex-start; gap: 9px; }
+.mHistName { font-weight: 700; font-size: 0.82rem; }
+.mHistMsg { font-size: 0.77rem; color: #8da4cc; margin-top: 2px; }
+.mHistDate { font-family: monospace; font-size: 0.7rem; color: #8da4cc; white-space: nowrap; }
+.btnDelM { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 0.7rem; opacity: 0.5; padding: 0 3px; }
+.btnDelM:hover { opacity: 1; }
+.ox { overflow-x: auto; }
+.empty { text-align: center; padding: 26px; color: #8da4cc; font-size: 0.82rem; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(70px); background: rgba(13,31,107,0.96); border: 1px solid #2d6ef7; border-radius: 10px; padding: 11px 22px; font-size: 0.88rem; font-weight: 600; letter-spacing: 1px; color: #fff; z-index: 9999; box-shadow: 0 6px 26px rgba(45,110,247,0.32); transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1); white-space: nowrap; }
+.toast.show { transform: translateX(-50%) translateY(0); }
+.tSuccess { border-color: #22c55e; color: #22c55e; }
+.tError { border-color: #ef4444; color: #ef4444; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===== LOGIN ===== -->
+<div id="scLogin">
+  <div class="card">
+    <div class="logoBox">
+      <svg width="100" height="100" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="grd" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#1a3fd4"/>
+            <stop offset="100%" style="stop-color:#0d1f6b"/>
+          </linearGradient>
+        </defs>
+        <path d="M100 8 L185 45 L185 115 Q185 175 100 210 Q15 175 15 115 L15 45 Z" fill="url(#grd)" stroke="#2d6ef7" stroke-width="3"/>
+        <path d="M100 22 L172 53 L172 112 Q172 163 100 194 Q28 163 28 112 L28 53 Z" fill="#0a0f2e"/>
+        <rect x="28" y="53" width="144" height="32" fill="#2d6ef7" rx="2"/>
+        <text x="100" y="76" text-anchor="middle" font-family="Arial" font-size="17" font-weight="700" fill="white" letter-spacing="3">I.B.C</text>
+        <circle cx="80" cy="112" r="6" fill="#22c55e"/>
+        <line x1="80" y1="118" x2="80" y2="134" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+        <line x1="80" y1="134" x2="72" y2="146" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="80" y1="134" x2="88" y2="146" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="80" y1="122" x2="70" y2="130" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+        <line x1="80" y1="122" x2="91" y2="115" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="120" cy="112" r="6" fill="#ef4444"/>
+        <line x1="120" y1="118" x2="120" y2="134" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+        <line x1="120" y1="134" x2="112" y2="146" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+        <line x1="120" y1="134" x2="128" y2="146" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+        <line x1="120" y1="122" x2="130" y2="130" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+        <line x1="120" y1="122" x2="109" y2="115" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="100" cy="121" r="5" fill="#22c55e" opacity="0.8"/>
+        <polygon points="100,96 102,102 108,102 103,106 105,112 100,108 95,112 97,106 92,102 98,102" fill="#f97316"/>
+        <path d="M28 168 L172 168 L180 176 L172 184 L28 184 L20 176 Z" fill="#2d6ef7"/>
+        <text x="100" y="180" text-anchor="middle" font-family="Arial" font-size="10" font-weight="700" fill="white" letter-spacing="2">CAMP-COQ</text>
+      </svg>
+    </div>
+    <div class="appTitle">IBC PUNCH</div>
+    <div class="appSub">Systeme de Presence - Institution Bethesda</div>
+    <div class="roleTabs">
+      <button class="rTab on" id="tabProf" onclick="switchRole('t')">Professeur</button>
+      <button class="rTab" id="tabAdm" onclick="switchRole('a')">Administrateur</button>
+    </div>
+    <div id="formProf">
+      <label class="fLabel">Entrez votre code a 6 chiffres</label>
+      <div class="pinDots">
+        <div class="dot" id="dot0"></div>
+        <div class="dot" id="dot1"></div>
+        <div class="dot" id="dot2"></div>
+        <div class="dot" id="dot3"></div>
+        <div class="dot" id="dot4"></div>
+        <div class="dot" id="dot5"></div>
+      </div>
+      <div class="numpad">
+        <div class="nk" onclick="numTap('1')">1</div>
+        <div class="nk" onclick="numTap('2')">2</div>
+        <div class="nk" onclick="numTap('3')">3</div>
+        <div class="nk" onclick="numTap('4')">4</div>
+        <div class="nk" onclick="numTap('5')">5</div>
+        <div class="nk" onclick="numTap('6')">6</div>
+        <div class="nk" onclick="numTap('7')">7</div>
+        <div class="nk" onclick="numTap('8')">8</div>
+        <div class="nk" onclick="numTap('9')">9</div>
+        <div class="nk nkC" onclick="pinClear()">CLR</div>
+        <div class="nk" onclick="numTap('0')">0</div>
+        <div class="nk nkD" onclick="pinDel()">DEL</div>
+      </div>
+      <div class="errMsg" id="errPin"></div>
+    </div>
+    <div id="formAdm" style="display:none">
+      <div class="fWrap" style="margin-bottom:13px">
+        <label class="fLabel">Nom utilisateur</label>
+        <input class="fInput" type="text" id="inUser" placeholder="admin" autocomplete="off">
+      </div>
+      <div class="fWrap" style="margin-bottom:16px">
+        <label class="fLabel">Mot de passe</label>
+        <input class="fInput" type="password" id="inPass" placeholder="........">
+      </div>
+      <button class="btnMain" onclick="adminLogin()">CONNEXION</button>
+      <div class="errMsg" id="errAdm"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TEACHER ===== -->
+<div id="scTeacher">
+  <div class="topBar">
+    <div class="topL">
+      <svg width="38" height="38" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100 8 L185 45 L185 115 Q185 175 100 210 Q15 175 15 115 L15 45 Z" fill="#1a3fd4" stroke="#2d6ef7" stroke-width="3"/>
+        <path d="M100 22 L172 53 L172 112 Q172 163 100 194 Q28 163 28 112 L28 53 Z" fill="#0a0f2e"/>
+        <rect x="28" y="53" width="144" height="32" fill="#2d6ef7" rx="2"/>
+        <text x="100" y="76" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="white" letter-spacing="2">I.B.C</text>
+      </svg>
+      <div>
+        <div class="siteLabel">IBC PUNCH</div>
+        <div style="font-size:0.66rem;color:#8da4cc">Institution Bethesda</div>
+      </div>
+    </div>
+    <div class="clock" id="clkT">--:--:--</div>
+  </div>
+  <div class="wCard">
+    <div>
+      <div style="font-size:0.68rem;color:#8da4cc;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px">Bienvenue</div>
+      <div class="tName" id="tDispName">-</div>
+      <div class="tSubj" id="tDispSubj">-</div>
+    </div>
+    <div id="tBadge" class="badge bOut">SORTI</div>
+  </div>
+  <div class="punchRow">
+    <button class="pBtn pBtnIn" id="btnPIn" onclick="punch('in')">
+      <span class="ico">&#9654;</span>CLOCK IN
+    </button>
+    <button class="pBtn pBtnOut" id="btnPOut" onclick="punch('out')" disabled>
+      <span class="ico">&#9632;</span>CLOCK OUT
+    </button>
+  </div>
+  <div id="motivDisp"></div>
+  <div class="hCard">
+    <div class="secTitle">Historique du jour</div>
+    <div id="todayList"><div class="empty">Aucun pointage aujourd hui</div></div>
+  </div>
+  <button class="btnSm" onclick="logout()">Deconnexion</button>
+</div>
+
+<!-- ===== ADMIN ===== -->
+<div id="scAdmin">
+  <div class="adminHdr">
+    <svg width="42" height="42" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100 8 L185 45 L185 115 Q185 175 100 210 Q15 175 15 115 L15 45 Z" fill="#1a3fd4" stroke="#f0c040" stroke-width="3"/>
+      <path d="M100 22 L172 53 L172 112 Q172 163 100 194 Q28 163 28 112 L28 53 Z" fill="#0a0f2e"/>
+      <rect x="28" y="53" width="144" height="32" fill="#f0c040" rx="2"/>
+      <text x="100" y="76" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#0a0f2e" letter-spacing="2">ADMIN</text>
+    </svg>
+    <div>
+      <div class="adminTitle">PANNEAU ADMINISTRATEUR</div>
+      <div style="font-size:0.7rem;color:#8da4cc;letter-spacing:2px">IBC - Camp-Coq</div>
+    </div>
+    <div style="margin-left:auto;text-align:right">
+      <div class="clock" id="clkA">--:--:--</div>
+      <button class="btnSm" style="width:auto;padding:6px 14px;margin-top:6px" onclick="logout()">Quitter</button>
+    </div>
+  </div>
+  <div class="statRow">
+    <div class="statCard"><div class="statNum" id="stN">0</div><div class="statLbl">Professeurs</div></div>
+    <div class="statCard"><div class="statNum" id="stP">0</div><div class="statLbl">Presents</div></div>
+    <div class="statCard"><div class="statNum" id="stA">0</div><div class="statLbl">Absents</div></div>
+    <div class="statCard"><div class="statNum" id="stL">0</div><div class="statLbl">Pointages</div></div>
+  </div>
+  <div class="tabRow">
+    <button class="aTab on" id="atb0" onclick="adminTab(0)">Professeurs</button>
+    <button class="aTab" id="atb1" onclick="adminTab(1)">Journal</button>
+    <button class="aTab" id="atb2" onclick="adminTab(2)">Motivation</button>
+    <button class="aTab" id="atb3" onclick="adminTab(3)">Rapports</button>
+  </div>
+
+  <!-- Panel 0: Teachers -->
+  <div id="pan0">
+    <div class="panel">
+      <div class="secTitle" style="margin-bottom:16px">Ajouter un professeur</div>
+      <div class="addForm">
+        <div class="fWrap"><label class="fLabel">Nom complet</label><input class="iSm" type="text" id="inNom" placeholder="Marie Joseph"></div>
+        <div class="fWrap"><label class="fLabel">Classe</label><input class="iSm" type="text" id="inCls" placeholder="3eme Sec."></div>
+        <div class="fWrap"><label class="fLabel">Matiere(s)</label><input class="iSm" type="text" id="inMat" placeholder="Maths, Physique"></div>
+        <button class="btnAdd" onclick="addTeacher()">GENERER CODE</button>
+      </div>
+      <div class="errMsg" id="errAdd" style="text-align:left"></div>
+    </div>
+    <div class="panel">
+      <div class="secTitle">Liste des professeurs</div>
+      <div class="ox">
+        <table class="tTable">
+          <thead>
+            <tr>
+              <th>Nom</th><th>Classe</th><th>Matiere(s)</th>
+              <th>Code PIN</th><th>Statut</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tBody"><tr><td colspan="6" class="empty">Aucun professeur</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel 1: Log -->
+  <div id="pan1" style="display:none">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:13px">
+        <span class="secTitle" style="margin-bottom:0">Journal de pointage</span>
+        <span style="font-family:monospace;font-size:0.8rem;color:#8da4cc" id="logDateLbl"></span>
+      </div>
+      <div class="logFilters">
+        <input class="logFi" type="date" id="logDate" onchange="renderLog()">
+        <input class="logFi" type="text" id="logName" placeholder="Filtrer par nom..." oninput="renderLog()">
+      </div>
+      <div id="logList"><div class="empty">Aucun pointage</div></div>
+    </div>
+  </div>
+
+  <!-- Panel 2: Motivation -->
+  <div id="pan2" style="display:none">
+    <div class="panel">
+      <div class="secTitle" style="margin-bottom:5px">Envoyer un message de motivation</div>
+      <p style="font-size:0.76rem;color:#8da4cc;margin-bottom:16px">Le professeur verra ce message lors de sa prochaine connexion.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px;align-items:end">
+        <div class="fWrap">
+          <label class="fLabel">Professeur</label>
+          <select class="iSm" id="motTeacher" style="cursor:pointer"><option value="">-- Choisir --</option></select>
+        </div>
+        <div class="fWrap">
+          <label class="fLabel">Type</label>
+          <select class="iSm" id="motType" style="cursor:pointer" onchange="loadPreset()">
+            <option value="custom">Message personnalise</option>
+            <option value="felicitation">Felicitation</option>
+            <option value="encouragement">Encouragement</option>
+            <option value="merci">Remerciement</option>
+            <option value="avertissement">Avertissement</option>
+          </select>
+        </div>
+      </div>
+      <div class="fWrap" style="margin-bottom:13px">
+        <label class="fLabel">Message</label>
+        <textarea class="iSm" id="motText" rows="4" style="resize:vertical;line-height:1.5" placeholder="Ecrivez votre message..."></textarea>
+      </div>
+      <button class="btnAdd" style="width:100%;padding:11px" onclick="sendMotiv()">ENVOYER LE MESSAGE</button>
+      <div class="errMsg" id="errMot" style="text-align:left;margin-top:6px"></div>
+    </div>
+    <div class="panel">
+      <div class="secTitle">Historique des messages</div>
+      <div id="motHist"><div class="empty">Aucun message envoye</div></div>
+    </div>
+  </div>
+
+  <!-- Panel 3: Rapport -->
+  <div id="pan3" style="display:none">
+    <div class="panel">
+      <div class="secTitle" style="margin-bottom:13px">Generer un rapport</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:13px;align-items:end">
+        <div class="fWrap">
+          <label class="fLabel">Type</label>
+          <select class="iSm" id="rptType" style="cursor:pointer" onchange="rptOpts()">
+            <option value="jour">Presence du jour</option>
+            <option value="periode">Periode</option>
+            <option value="prof">Par professeur</option>
+            <option value="resume">Resume general</option>
+          </select>
+        </div>
+        <div class="fWrap" id="rptD1W">
+          <label class="fLabel">Date</label>
+          <input class="iSm" type="date" id="rptD1">
+        </div>
+        <div class="fWrap" id="rptD2W" style="display:none">
+          <label class="fLabel">Date fin</label>
+          <input class="iSm" type="date" id="rptD2">
+        </div>
+        <div class="fWrap" id="rptPW" style="display:none">
+          <label class="fLabel">Professeur</label>
+          <select class="iSm" id="rptProf" style="cursor:pointer"><option value="">-- Tous --</option></select>
+        </div>
+      </div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap">
+        <button class="btnAdd" style="padding:11px 22px" onclick="rptPreview()">Apercu</button>
+        <button class="btnAdd" style="padding:11px 22px;background:linear-gradient(135deg,#166534,#16a34a)" onclick="rptPrint()">Imprimer</button>
+      </div>
+    </div>
+    <div class="panel" id="rptPrevPanel" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;flex-wrap:wrap;gap:7px">
+        <div class="secTitle" style="margin-bottom:0">Apercu</div>
+        <button class="btnAdd" style="padding:7px 16px;font-size:0.8rem" onclick="rptPrint()">Imprimer</button>
+      </div>
+      <div id="rptPrevContent"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastEl"></div>
+
+</div><!-- .wrap -->
+
+<script>
+// ---- STORAGE (avec fallback memoire si localStorage bloque) ----
+var MEM = {};
+function lsGet(k) {
+  try { return localStorage.getItem(k); } catch(e) { return MEM[k] || null; }
+}
+function lsSet(k, v) {
+  try { localStorage.setItem(k, v); } catch(e) { MEM[k] = v; }
+}
+function getTeachers() {
+  try { return JSON.parse(lsGet('ibc_teachers') || '[]'); } catch(e) { return []; }
+}
+function setTeachers(d) { lsSet('ibc_teachers', JSON.stringify(d)); }
+function getLogs() {
+  try { return JSON.parse(lsGet('ibc_logs') || '[]'); } catch(e) { return []; }
+}
+function setLogs(d) { lsSet('ibc_logs', JSON.stringify(d)); }
+function getMotivs() {
+  try { return JSON.parse(lsGet('ibc_motivs') || '[]'); } catch(e) { return []; }
+}
+function setMotivs(d) { lsSet('ibc_motivs', JSON.stringify(d)); }
+
+// ---- HELPERS ----
+var ADMIN_USER = 'admin';
+var ADMIN_PASS = 'ibc2024';
+var curRole = 't';
+var curPin = '';
+var curTeacher = null;
+var toastTimer = null;
+
+function todayStr() {
+  var d = new Date();
+  var y = d.getFullYear();
+  var m = d.getMonth() + 1;
+  var dy = d.getDate();
+  return y + '-' + (m < 10 ? '0' : '') + m + '-' + (dy < 10 ? '0' : '') + dy;
+}
+
+function nowStr() {
+  var d = new Date();
+  var h = d.getHours();
+  var m = d.getMinutes();
+  var s = d.getSeconds();
+  return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+
+function dateLabel() {
+  var d = new Date();
+  var mo = ['janvier','fevrier','mars','avril','mai','juin','juillet','aout','septembre','octobre','novembre','decembre'];
+  return d.getDate() + ' ' + mo[d.getMonth()] + ' ' + d.getFullYear();
+}
+
+function showToast(msg, type) {
+  var el = document.getElementById('toastEl');
+  el.textContent = msg;
+  el.className = 'toast' + (type === 'ok' ? ' tSuccess' : type === 'err' ? ' tError' : '');
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function() { el.classList.remove('show'); }, 2700);
+}
+
+// ---- CLOCK ----
+function tickClock() {
+  var t = nowStr();
+  var e1 = document.getElementById('clkT');
+  var e2 = document.getElementById('clkA');
+  if (e1) e1.textContent = t;
+  if (e2) e2.textContent = t;
+}
+setInterval(tickClock, 1000);
+tickClock();
+
+// ---- ROLE SWITCH ----
+function switchRole(r) {
+  curRole = r;
+  document.getElementById('tabProf').className = 'rTab' + (r === 't' ? ' on' : '');
+  document.getElementById('tabAdm').className = 'rTab' + (r === 'a' ? ' on' : '');
+  document.getElementById('formProf').style.display = r === 't' ? '' : 'none';
+  document.getElementById('formAdm').style.display = r === 'a' ? '' : 'none';
+  curPin = '';
+  refreshDots();
+  document.getElementById('errPin').textContent = '';
+  document.getElementById('errAdm').textContent = '';
+}
+
+// ---- PIN ----
+function numTap(d) {
+  if (curPin.length >= 6) return;
+  curPin += d;
+  refreshDots();
+  if (curPin.length === 6) setTimeout(checkPin, 160);
+}
+
+function pinDel() { curPin = curPin.slice(0, -1); refreshDots(); }
+function pinClear() { curPin = ''; refreshDots(); }
+
+function refreshDots() {
+  for (var i = 0; i < 6; i++) {
+    var el = document.getElementById('dot' + i);
+    if (el) el.className = 'dot' + (i < curPin.length ? ' on' : '');
+  }
+}
+
+function checkPin() {
+  var ts = getTeachers();
+  var found = null;
+  for (var i = 0; i < ts.length; i++) {
+    if (ts[i].pin === curPin) { found = ts[i]; break; }
+  }
+  if (found) {
+    curTeacher = found;
+    showTeacher();
+  } else {
+    document.getElementById('errPin').textContent = 'Code incorrect. Reessayez.';
+    setTimeout(function() {
+      pinClear();
+      document.getElementById('errPin').textContent = '';
+    }, 900);
+  }
+}
+
+// ---- ADMIN LOGIN ----
+function adminLogin() {
+  var u = document.getElementById('inUser').value;
+  var p = document.getElementById('inPass').value;
+  if (u === ADMIN_USER && p === ADMIN_PASS) {
+    showAdmin();
+  } else {
+    document.getElementById('errAdm').textContent = 'Identifiants incorrects.';
+  }
+}
+
+document.getElementById('inPass').onkeydown = function(e) {
+  if (e.keyCode === 13) adminLogin();
+};
+
+// ---- SCREENS ----
+function showTeacher() {
+  document.getElementById('scLogin').style.display = 'none';
+  document.getElementById('scTeacher').style.display = 'block';
+  document.getElementById('scAdmin').style.display = 'none';
+  document.getElementById('tDispName').textContent = curTeacher.name;
+  var subs = '';
+  if (curTeacher.subjects && curTeacher.subjects.length > 0) {
+    subs = curTeacher.subjects.join(' / ');
+  } else if (curTeacher.subject) {
+    subs = curTeacher.subject;
+  }
+  var cl = curTeacher.classe ? curTeacher.classe + '  |  ' : '';
+  document.getElementById('tDispSubj').textContent = cl + subs;
+  refreshBadge();
+  renderToday();
+  renderMotivCard();
+}
+
+function showAdmin() {
+  document.getElementById('scLogin').style.display = 'none';
+  document.getElementById('scTeacher').style.display = 'none';
+  document.getElementById('scAdmin').style.display = 'block';
+  renderStats();
+  renderTeachers();
+  var ld = document.getElementById('logDate');
+  if (ld && !ld.value) ld.value = todayStr();
+  var ll = document.getElementById('logDateLbl');
+  if (ll) ll.textContent = dateLabel();
+}
+
+function logout() {
+  curTeacher = null;
+  curPin = '';
+  refreshDots();
+  document.getElementById('scLogin').style.display = 'flex';
+  document.getElementById('scTeacher').style.display = 'none';
+  document.getElementById('scAdmin').style.display = 'none';
+  document.getElementById('inUser').value = '';
+  document.getElementById('inPass').value = '';
+  document.getElementById('errAdm').textContent = '';
+  switchRole('t');
+}
+
+// ---- TEACHER: PUNCH ----
+function getStatus(tid) {
+  var logs = getLogs();
+  var today = todayStr();
+  var last = null;
+  for (var i = 0; i < logs.length; i++) {
+    if (logs[i].teacherId == tid && logs[i].date === today) last = logs[i];
+  }
+  return last ? last.type : 'out';
+}
+
+function refreshBadge() {
+  var st = getStatus(curTeacher.id);
+  var bd = document.getElementById('tBadge');
+  var bi = document.getElementById('btnPIn');
+  var bo = document.getElementById('btnPOut');
+  if (st === 'in') {
+    bd.textContent = 'PRESENT';
+    bd.className = 'badge bIn';
+    bi.disabled = true;
+    bo.disabled = false;
+  } else {
+    bd.textContent = 'SORTI';
+    bd.className = 'badge bOut';
+    bi.disabled = false;
+    bo.disabled = true;
+  }
+}
+
+function punch(type) {
+  var logs = getLogs();
+  var sbs = curTeacher.subjects ? curTeacher.subjects : (curTeacher.subject ? [curTeacher.subject] : []);
+  var entry = {
+    id: Date.now(),
+    teacherId: curTeacher.id,
+    teacherName: curTeacher.name,
+    classe: curTeacher.classe || '',
+    subjects: sbs,
+    date: todayStr(),
+    time: nowStr(),
+    type: type
+  };
+  logs.push(entry);
+  setLogs(logs);
+  refreshBadge();
+  renderToday();
+  showToast(type === 'in' ? 'CLOCK IN ENREGISTRE' : 'CLOCK OUT ENREGISTRE', type === 'in' ? 'ok' : 'err');
+}
+
+function calcDur(t1, t2) {
+  try {
+    var a = t1.split(':');
+    var b = t2.split(':');
+    var diff = (parseInt(a[0], 10) * 60 + parseInt(a[1], 10));
+    var diff2 = (parseInt(b[0], 10) * 60 + parseInt(b[1], 10));
+    var d = diff2 - diff;
+    if (d < 0) return '';
+    var h = Math.floor(d / 60);
+    var m = d % 60;
+    return (h > 0 ? h + 'h ' : '') + m + 'min';
+  } catch(e) { return ''; }
+}
+
+function renderToday() {
+  var logs = getLogs();
+  var today = todayStr();
+  var mine = [];
+  for (var i = 0; i < logs.length; i++) {
+    if (logs[i].teacherId == curTeacher.id && logs[i].date === today) mine.push(logs[i]);
+  }
+  var el = document.getElementById('todayList');
+  if (!mine.length) {
+    el.innerHTML = '<div class="empty">Aucun pointage aujourd hui</div>';
+    return;
+  }
+  var h = '';
+  for (var j = 0; j < mine.length; j++) {
+    var r = mine[j];
+    var dur = '';
+    if (r.type === 'out' && j > 0 && mine[j - 1].type === 'in') {
+      dur = calcDur(mine[j - 1].time, r.time);
+    }
+    h += '<div class="pRec ' + (r.type === 'in' ? 'recIn' : 'recOut') + '">' +
+      '<span class="recType">' + (r.type === 'in' ? 'ARRIVEE' : 'DEPART') + '</span>' +
+      '<span class="recTime">' + r.time + '</span>' +
+      (dur ? '<span class="recDur">Duree: ' + dur + '</span>' : '<span></span>') +
+    '</div>';
+  }
+  el.innerHTML = h;
+}
+
+// ---- MOTIVATION: teacher view ----
+function renderMotivCard() {
+  var ms = getMotivs();
+  var unseen = [];
+  for (var i = 0; i < ms.length; i++) {
+    if (ms[i].teacherId == curTeacher.id && !ms[i].seen) unseen.push(ms[i]);
+  }
+  var el = document.getElementById('motivDisp');
+  if (!unseen.length) { el.innerHTML = ''; return; }
+  var m = unseen[unseen.length - 1];
+  var clsMap = { felicitation: 'mFel', encouragement: 'mEnc', merci: 'mMer', avertissement: 'mAve', custom: 'mCus' };
+  var cls = clsMap[m.type] || 'mCus';
+  el.innerHTML = '<div class="motivCard ' + cls + '">' +
+    '<div class="mFrom">Message de la Direction - IBC</div>' +
+    '<div class="mTxt">' + m.text + '</div>' +
+    '<br><button class="mDis" onclick="dismissMotiv(' + m.id + ')">Marquer comme lu</button>' +
+  '</div>';
+}
+
+function dismissMotiv(id) {
+  var ms = getMotivs();
+  for (var i = 0; i < ms.length; i++) {
+    if (ms[i].id == id) ms[i].seen = true;
+  }
+  setMotivs(ms);
+  renderMotivCard();
+}
+
+// ---- ADMIN: TEACHERS ----
+function makePin() {
+  var ts = getTeachers();
+  var used = [];
+  for (var i = 0; i < ts.length; i++) used.push(ts[i].pin);
+  var p;
+  var n = 0;
+  do {
+    p = '';
+    for (var j = 0; j < 6; j++) p += Math.floor(Math.random() * 10);
+    n++;
+  } while (used.indexOf(p) !== -1 && n < 1000);
+  return p;
+}
+
+function addTeacher() {
+  var nm = document.getElementById('inNom').value;
+  var cl = document.getElementById('inCls').value;
+  var mt = document.getElementById('inMat').value;
+  nm = nm ? nm.replace(/^\s+|\s+$/g, '') : '';
+  cl = cl ? cl.replace(/^\s+|\s+$/g, '') : '';
+  mt = mt ? mt.replace(/^\s+|\s+$/g, '') : '';
+  var errEl = document.getElementById('errAdd');
+  if (!nm || !cl || !mt) { errEl.textContent = 'Veuillez remplir tous les champs.'; return; }
+  errEl.textContent = '';
+  var parts = mt.split(',');
+  var subs = [];
+  for (var i = 0; i < parts.length; i++) {
+    var s = parts[i].replace(/^\s+|\s+$/g, '');
+    if (s) subs.push(s);
+  }
+  var ts = getTeachers();
+  var existing = null;
+  for (var j = 0; j < ts.length; j++) {
+    if (ts[j].name.toLowerCase() === nm.toLowerCase()) { existing = ts[j]; break; }
+  }
+  if (existing) {
+    existing.classe = cl;
+    for (var k = 0; k < subs.length; k++) {
+      if (existing.subjects.indexOf(subs[k]) === -1) existing.subjects.push(subs[k]);
+    }
+    setTeachers(ts);
+    renderTeachers();
+    renderStats();
+    showToast('Matiere ajoutee a ' + existing.name + ' - CODE: ' + existing.pin, 'ok');
+  } else {
+    var pin = makePin();
+    ts.push({ id: Date.now(), name: nm, classe: cl, subjects: subs, pin: pin });
+    setTeachers(ts);
+    renderTeachers();
+    renderStats();
+    showToast(nm + ' - CODE: ' + pin, 'ok');
+  }
+  document.getElementById('inNom').value = '';
+  document.getElementById('inCls').value = '';
+  document.getElementById('inMat').value = '';
+}
+
+function delTeacher(id) {
+  if (!confirm('Supprimer ce professeur ?')) return;
+  var ts = getTeachers();
+  var nl = [];
+  for (var i = 0; i < ts.length; i++) {
+    if (ts[i].id != id) nl.push(ts[i]);
+  }
+  setTeachers(nl);
+  renderTeachers();
+  renderStats();
+  showToast('Professeur supprime', 'err');
+}
+
+function addSubject(id) {
+  var s = prompt('Nouvelle matiere a ajouter:');
+  if (!s) return;
+  s = s.replace(/^\s+|\s+$/g, '');
+  if (!s) return;
+  var ts = getTeachers();
+  for (var i = 0; i < ts.length; i++) {
+    if (ts[i].id == id) {
+      if (!ts[i].subjects) ts[i].subjects = [];
+      if (ts[i].subjects.indexOf(s) === -1) {
+        ts[i].subjects.push(s);
+        setTeachers(ts);
+        renderTeachers();
+        showToast('Matiere ajoutee: ' + s, 'ok');
+      } else {
+        showToast('Matiere deja presente', '');
+      }
+      break;
+    }
+  }
+}
+
+function copyPin(p) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(p).then(function() { showToast('Code copie: ' + p, 'ok'); });
+  } else {
+    showToast('Code: ' + p, 'ok');
+  }
+}
+
+function renderTeachers() {
+  var ts = getTeachers();
+  var el = document.getElementById('tBody');
+  if (!ts.length) {
+    el.innerHTML = '<tr><td colspan="6" class="empty">Aucun professeur</td></tr>';
+    return;
+  }
+  var logs = getLogs();
+  var today = todayStr();
+  var h = '';
+  for (var i = 0; i < ts.length; i++) {
+    var t = ts[i];
+    if (!t.subjects) t.subjects = t.subject ? [t.subject] : [];
+    if (!t.classe) t.classe = '';
+    var last = null;
+    for (var j = 0; j < logs.length; j++) {
+      if (logs[j].teacherId == t.id && logs[j].date === today) last = logs[j];
+    }
+    var isIn = last && last.type === 'in';
+    var st = isIn
+      ? '<span class="tagIn">PRESENT</span>'
+      : (last ? '<span class="tagOut">SORTI</span>' : '<span style="color:#8da4cc;font-size:0.7rem">-</span>');
+    var pills = '';
+    for (var k = 0; k < t.subjects.length; k++) {
+      pills += '<span class="pill">' + t.subjects[k] + '</span>';
+    }
+    h += '<tr>' +
+      '<td style="font-weight:700">' + t.name + '</td>' +
+      '<td style="color:#f0c040;font-size:0.78rem">' + t.classe + '</td>' +
+      '<td>' + (pills || '<span style="color:#8da4cc">-</span>') +
+        '<br><span class="addSub" onclick="addSubject(' + t.id + ')">+ matiere</span></td>' +
+      '<td><span class="pinBadge">' + t.pin + '</span></td>' +
+      '<td>' + st + '</td>' +
+      '<td>' +
+        '<button class="btnCpy" onclick="copyPin(\'' + t.pin + '\')">Copier</button>' +
+        '<button class="btnDel" onclick="delTeacher(' + t.id + ')">Supprimer</button>' +
+      '</td>' +
+    '</tr>';
+  }
+  el.innerHTML = h;
+}
+
+function renderStats() {
+  var ts = getTeachers();
+  var logs = getLogs();
+  var today = todayStr();
+  var pres = 0;
+  var todayCount = 0;
+  for (var i = 0; i < ts.length; i++) {
+    var last = null;
+    for (var j = 0; j < logs.length; j++) {
+      if (logs[j].teacherId == ts[i].id && logs[j].date === today) last = logs[j];
+    }
+    if (last && last.type === 'in') pres++;
+  }
+  for (var k = 0; k < logs.length; k++) {
+    if (logs[k].date === today) todayCount++;
+  }
+  document.getElementById('stN').textContent = ts.length;
+  document.getElementById('stP').textContent = pres;
+  document.getElementById('stA').textContent = ts.length - pres;
+  document.getElementById('stL').textContent = todayCount;
+}
+
+// ---- ADMIN: LOG ----
+function renderLog() {
+  var logs = getLogs();
+  var dt = document.getElementById('logDate').value || todayStr();
+  var nm = (document.getElementById('logName').value || '').toLowerCase();
+  var filtered = [];
+  for (var i = 0; i < logs.length; i++) {
+    var ok = logs[i].date === dt;
+    if (ok && nm) ok = logs[i].teacherName.toLowerCase().indexOf(nm) !== -1;
+    if (ok) filtered.push(logs[i]);
+  }
+  filtered.sort(function(a, b) { return a.time < b.time ? 1 : -1; });
+  var el = document.getElementById('logList');
+  if (!filtered.length) {
+    el.innerHTML = '<div class="empty">Aucun pointage pour cette date</div>';
+    return;
+  }
+  var h = '<div class="logHdr"><span>NOM</span><span>CLASSE</span><span>MATIERE(S)</span><span>HEURE</span><span>TYPE</span></div>';
+  for (var j = 0; j < filtered.length; j++) {
+    var r = filtered[j];
+    var sb = r.subjects ? r.subjects.join(', ') : (r.subject || '-');
+    h += '<div class="logRow">' +
+      '<span style="font-weight:700">' + r.teacherName + '</span>' +
+      '<span style="color:#f0c040;font-size:0.78rem">' + (r.classe || '-') + '</span>' +
+      '<span style="color:#8da4cc;font-size:0.78rem">' + sb + '</span>' +
+      '<span class="' + (r.type === 'in' ? 'logIn' : 'logOut') + '">' + r.time + '</span>' +
+      '<span class="' + (r.type === 'in' ? 'tagIn' : 'tagOut') + '">' + (r.type === 'in' ? 'IN' : 'OUT') + '</span>' +
+    '</div>';
+  }
+  el.innerHTML = h;
+}
+
+// ---- ADMIN: MOTIVATION ----
+var PRESETS = {
+  felicitation: "Felicitations pour votre excellent travail ! Votre devouement envers nos eleves est remarquable et fait la fierte de l Institution Bethesda.",
+  encouragement: "Continuez vos efforts ! Vous faites un travail formidable. L Institution Bethesda est fiere de vous avoir dans son equipe.",
+  merci: "Nous vous remercions sincerement pour votre engagement et votre professionnalisme. Votre contribution est precieuse.",
+  avertissement: "Nous vous invitons a redoubler d attention concernant votre ponctualite et votre presence. Merci de votre comprehension."
+};
+
+function loadPreset() {
+  var ty = document.getElementById('motType').value;
+  var tx = document.getElementById('motText');
+  if (PRESETS[ty]) { tx.value = PRESETS[ty]; }
+  else { tx.value = ''; tx.focus(); }
+}
+
+function fillMotTeachers() {
+  var ts = getTeachers();
+  var sel = document.getElementById('motTeacher');
+  sel.innerHTML = '<option value="">-- Choisir --</option>';
+  for (var i = 0; i < ts.length; i++) {
+    sel.innerHTML += '<option value="' + ts[i].id + '">' + ts[i].name + '</option>';
+  }
+}
+
+function sendMotiv() {
+  var tid = document.getElementById('motTeacher').value;
+  var ty = document.getElementById('motType').value;
+  var tx = document.getElementById('motText').value;
+  tx = tx ? tx.replace(/^\s+|\s+$/g, '') : '';
+  var errEl = document.getElementById('errMot');
+  if (!tid) { errEl.textContent = 'Choisissez un professeur.'; return; }
+  if (!tx) { errEl.textContent = 'Ecrivez un message.'; return; }
+  errEl.textContent = '';
+  var ts = getTeachers();
+  var tname = '';
+  for (var i = 0; i < ts.length; i++) {
+    if (ts[i].id == tid) { tname = ts[i].name; break; }
+  }
+  var ms = getMotivs();
+  ms.push({
+    id: Date.now(),
+    teacherId: parseInt(tid, 10),
+    teacherName: tname,
+    type: ty,
+    text: tx,
+    date: todayStr(),
+    time: nowStr(),
+    seen: false
+  });
+  setMotivs(ms);
+  document.getElementById('motTeacher').value = '';
+  document.getElementById('motType').value = 'custom';
+  document.getElementById('motText').value = '';
+  renderMotivHist();
+  showToast('Message envoye a ' + tname, 'ok');
+}
+
+function renderMotivHist() {
+  var ms = getMotivs();
+  var el = document.getElementById('motHist');
+  if (!ms.length) { el.innerHTML = '<div class="empty">Aucun message envoye</div>'; return; }
+  var h = '';
+  for (var i = ms.length - 1; i >= 0; i--) {
+    var m = ms[i];
+    h += '<div class="mHistItem">' +
+      '<div style="flex:1">' +
+        '<div class="mHistName">' + m.teacherName + ' (' + m.type + ')</div>' +
+        '<div class="mHistMsg">' + m.text.substring(0, 75) + (m.text.length > 75 ? '...' : '') + '</div>' +
+      '</div>' +
+      '<div style="text-align:right">' +
+        '<div class="mHistDate">' + m.date + ' ' + m.time + '</div>' +
+        '<div style="font-size:0.68rem;margin-top:2px;color:' + (m.seen ? '#22c55e' : '#8da4cc') + '">' + (m.seen ? 'Lu' : 'En attente') + '</div>' +
+        '<button class="btnDelM" onclick="delMotiv(' + m.id + ')">x</button>' +
+      '</div>' +
+    '</div>';
+  }
+  el.innerHTML = h;
+}
+
+function delMotiv(id) {
+  var ms = getMotivs();
+  var nl = [];
+  for (var i = 0; i < ms.length; i++) {
+    if (ms[i].id != id) nl.push(ms[i]);
+  }
+  setMotivs(nl);
+  renderMotivHist();
+}
+
+// ---- ADMIN: RAPPORT ----
+function rptOpts() {
+  var ty = document.getElementById('rptType').value;
+  document.getElementById('rptD1W').style.display = ty === 'resume' ? 'none' : '';
+  document.getElementById('rptD2W').style.display = ty === 'periode' ? '' : 'none';
+  document.getElementById('rptPW').style.display = ty === 'prof' ? '' : 'none';
+}
+
+function fillRptProfs() {
+  var ts = getTeachers();
+  var sel = document.getElementById('rptProf');
+  sel.innerHTML = '<option value="">-- Tous --</option>';
+  for (var i = 0; i < ts.length; i++) {
+    sel.innerHTML += '<option value="' + ts[i].id + '">' + ts[i].name + '</option>';
+  }
+}
+
+function initRptDates() {
+  var d1 = document.getElementById('rptD1');
+  var d2 = document.getElementById('rptD2');
+  if (d1 && !d1.value) d1.value = todayStr();
+  if (d2 && !d2.value) d2.value = todayStr();
+  rptOpts();
+}
+
+function rptPreview() {
+  document.getElementById('rptPrevContent').innerHTML = buildRpt();
+  document.getElementById('rptPrevPanel').style.display = '';
+}
+
+function rptPrint() {
+  var css = 'body{font-family:Arial,sans-serif;color:#111;padding:22px;max-width:880px;margin:0 auto}.rh{text-align:center;border-bottom:2px solid #1a3fd4;padding-bottom:13px;margin-bottom:16px}.rs{font-size:1.15rem;font-weight:700;color:#1a3fd4;letter-spacing:2px}.rt{font-size:0.92rem;font-weight:600;margin-top:3px}.rm{font-size:0.76rem;color:#777;margin-top:3px}.tb{width:100%;border-collapse:collapse;margin-top:13px}.tb th{background:#1a3fd4;color:white;padding:7px 10px;text-align:left;font-size:0.76rem}.tb td{padding:6px 10px;border-bottom:1px solid #e5e7eb;font-size:0.76rem}.tb tr:nth-child(even) td{background:#f8faff}.sm{display:flex;gap:16px;margin:13px 0;flex-wrap:wrap}.si{background:#f0f4ff;border:1px solid #c7d7ff;border-radius:7px;padding:9px 16px;text-align:center}.sn{font-size:1.4rem;font-weight:700;color:#1a3fd4}.sl{font-size:0.65rem;color:#555;text-transform:uppercase;letter-spacing:1px}.bi{background:#dcfce7;color:#166534;padding:2px 6px;border-radius:4px;font-size:0.72rem;font-weight:700}.bo{background:#fee2e2;color:#991b1b;padding:2px 6px;border-radius:4px;font-size:0.72rem;font-weight:700}.bp{background:#dcfce7;color:#166534;padding:2px 6px;border-radius:4px;font-size:0.72rem}.ba{background:#fee2e2;color:#991b1b;padding:2px 6px;border-radius:4px;font-size:0.72rem}.rf{margin-top:26px;border-top:1px solid #e5e7eb;padding-top:9px;font-size:0.7rem;color:#888;display:flex;justify-content:space-between}';
+  var win = window.open('', '_blank');
+  if (!win) { showToast('Autorisez les popups pour imprimer.', 'err'); return; }
+  win.document.open();
+  win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Rapport IBC PUNCH</title><style>' + css + '</style></head><body>' + buildRpt() + '</body></html>');
+  win.document.close();
+  win.focus();
+  setTimeout(function() { win.print(); }, 450);
+}
+
+function buildRpt() {
+  var ty = document.getElementById('rptType').value;
+  var d1 = document.getElementById('rptD1').value || todayStr();
+  var d2 = document.getElementById('rptD2').value || todayStr();
+  var pid = document.getElementById('rptProf').value;
+  var ts = getTeachers();
+  var logs = getLogs();
+  var ms = getMotivs();
+  var now = new Date();
+  var pt = now.toLocaleDateString('fr-FR') + ' ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  var titles = { jour: 'Rapport de presence du jour', periode: 'Rapport par periode', prof: 'Rapport par professeur', resume: 'Resume general' };
+  var out = '<div class="rh"><div class="rs">INSTITUTION BETHESDA CAMP-COQ</div><div class="rt">IBC PUNCH - ' + titles[ty] + '</div><div class="rm">Imprime le ' + pt + '</div></div>';
+
+  if (ty === 'jour') {
+    var dl = [];
+    for (var i = 0; i < logs.length; i++) if (logs[i].date === d1) dl.push(logs[i]);
+    var pm = {};
+    for (var j = 0; j < ts.length; j++) pm[ts[j].id] = { nm: ts[j].name, cl: ts[j].classe || '', sb: (ts[j].subjects || []).join(', '), inT: null, outT: null };
+    for (var k = 0; k < dl.length; k++) {
+      var r = dl[k];
+      if (pm[r.teacherId]) {
+        if (r.type === 'in' && !pm[r.teacherId].inT) pm[r.teacherId].inT = r.time;
+        if (r.type === 'out') pm[r.teacherId].outT = r.time;
+      }
+    }
+    var pr = 0, ab = 0;
+    for (var ti = 0; ti < ts.length; ti++) { if (pm[ts[ti].id].inT) pr++; else ab++; }
+    out += '<div class="sm"><div class="si"><div class="sn">' + ts.length + '</div><div class="sl">Total</div></div><div class="si"><div class="sn" style="color:#166534">' + pr + '</div><div class="sl">Presents</div></div><div class="si"><div class="sn" style="color:#991b1b">' + ab + '</div><div class="sl">Absents</div></div></div>';
+    out += '<table class="tb"><thead><tr><th>Nom</th><th>Classe</th><th>Matiere(s)</th><th>Arrivee</th><th>Depart</th><th>Statut</th></tr></thead><tbody>';
+    for (var tj = 0; tj < ts.length; tj++) {
+      var p = pm[ts[tj].id];
+      out += '<tr><td><b>' + ts[tj].name + '</b></td><td>' + p.cl + '</td><td>' + p.sb + '</td><td>' + (p.inT ? '<span class="bi">' + p.inT + '</span>' : '-') + '</td><td>' + (p.outT ? '<span class="bo">' + p.outT + '</span>' : '-') + '</td><td>' + (p.inT ? '<span class="bp">Present</span>' : '<span class="ba">Absent</span>') + '</td></tr>';
+    }
+    out += '</tbody></table>';
+  } else if (ty === 'periode') {
+    var pl = [];
+    for (var pi = 0; pi < logs.length; pi++) if (logs[pi].date >= d1 && logs[pi].date <= d2) pl.push(logs[pi]);
+    pl.sort(function(a, b) { return (a.date + a.time) > (b.date + b.time) ? 1 : -1; });
+    out += '<p style="font-size:0.86rem;font-weight:600;margin-bottom:13px">Du ' + d1 + ' au ' + d2 + '</p>';
+    out += '<table class="tb"><thead><tr><th>Date</th><th>Nom</th><th>Classe</th><th>Heure</th><th>Type</th></tr></thead><tbody>';
+    for (var pj = 0; pj < pl.length; pj++) {
+      var pr2 = pl[pj];
+      out += '<tr><td>' + pr2.date + '</td><td>' + pr2.teacherName + '</td><td>' + (pr2.classe || '-') + '</td><td>' + pr2.time + '</td><td>' + (pr2.type === 'in' ? '<span class="bi">IN</span>' : '<span class="bo">OUT</span>') + '</td></tr>';
+    }
+    out += '</tbody></table>';
+  } else if (ty === 'prof') {
+    var sts = [];
+    if (pid) { for (var qi = 0; qi < ts.length; qi++) if (ts[qi].id == pid) sts.push(ts[qi]); }
+    else sts = ts;
+    for (var ri = 0; ri < sts.length; ri++) {
+      var st = sts[ri];
+      var stl = [];
+      for (var rj = 0; rj < logs.length; rj++) if (logs[rj].teacherId == st.id) stl.push(logs[rj]);
+      stl.sort(function(a, b) { return (a.date + a.time) > (b.date + b.time) ? 1 : -1; });
+      out += '<div style="margin-bottom:22px"><div style="background:#f0f4ff;border-left:4px solid #1a3fd4;padding:8px 13px;margin-bottom:9px"><b>' + st.name + '</b> - ' + (st.classe || '') + ' - ' + ((st.subjects || []).join(', ')) + '</div>';
+      if (!stl.length) {
+        out += '<p style="color:#888;font-size:0.8rem;padding-left:13px">Aucun pointage.</p>';
+      } else {
+        out += '<table class="tb"><thead><tr><th>Date</th><th>Heure</th><th>Type</th></tr></thead><tbody>';
+        for (var rk = 0; rk < stl.length; rk++) {
+          var sl = stl[rk];
+          out += '<tr><td>' + sl.date + '</td><td>' + sl.time + '</td><td>' + (sl.type === 'in' ? '<span class="bi">Arrivee</span>' : '<span class="bo">Depart</span>') + '</td></tr>';
+        }
+        out += '</tbody></table>';
+      }
+      out += '</div>';
+    }
+  } else {
+    out += '<div class="sm"><div class="si"><div class="sn">' + ts.length + '</div><div class="sl">Professeurs</div></div><div class="si"><div class="sn">' + logs.length + '</div><div class="sl">Pointages</div></div><div class="si"><div class="sn">' + ms.length + '</div><div class="sl">Motivations</div></div></div>';
+    out += '<table class="tb"><thead><tr><th>Nom</th><th>Classe</th><th>Matiere(s)</th><th>Pointages</th><th>Motivations</th></tr></thead><tbody>';
+    for (var si = 0; si < ts.length; si++) {
+      var tt = ts[si];
+      var cnt = 0;
+      var mc = 0;
+      for (var sj = 0; sj < logs.length; sj++) if (logs[sj].teacherId == tt.id) cnt++;
+      for (var sk = 0; sk < ms.length; sk++) if (ms[sk].teacherId == tt.id) mc++;
+      out += '<tr><td><b>' + tt.name + '</b></td><td>' + (tt.classe || '-') + '</td><td>' + ((tt.subjects || []).join(', ') || '-') + '</td><td>' + cnt + '</td><td>' + mc + '</td></tr>';
+    }
+    out += '</tbody></table>';
+  }
+  out += '<div class="rf"><span>Institution Bethesda Camp-Coq - IBC PUNCH</span><span>' + pt + '</span></div>';
+  return out;
+}
+
+// ---- ADMIN TABS ----
+function adminTab(n) {
+  for (var i = 0; i < 4; i++) {
+    var btn = document.getElementById('atb' + i);
+    var pan = document.getElementById('pan' + i);
+    if (btn) btn.className = 'aTab' + (i === n ? ' on' : '');
+    if (pan) pan.style.display = i === n ? '' : 'none';
+  }
+  if (n === 0) { renderTeachers(); renderStats(); }
+  if (n === 1) { renderLog(); }
+  if (n === 2) { fillMotTeachers(); renderMotivHist(); }
+  if (n === 3) { fillRptProfs(); initRptDates(); }
+}
+
+// ---- OFFLINE / ONLINE INDICATOR ----
+var _netBar = null;
+function _getBar() {
+  if (!_netBar) _netBar = document.getElementById('netBar');
+  return _netBar;
+}
+function _showNet(online) {
+  var bar = _getBar();
+  if (!bar) return;
+  if (online) {
+    bar.style.background = '#16a34a';
+    bar.style.color = '#fff';
+    bar.textContent = 'CONNEXION RETABLIE';
+    bar.style.display = 'block';
+    setTimeout(function() { if (bar) bar.style.display = 'none'; }, 3500);
+  } else {
+    bar.style.background = '#dc2626';
+    bar.style.color = '#fff';
+    bar.textContent = 'HORS LIGNE - Donnees sauvegardees localement';
+    bar.style.display = 'block';
+  }
+}
+window.addEventListener('online', function() { _showNet(true); });
+window.addEventListener('offline', function() { _showNet(false); });
+window.addEventListener('load', function() { if (!navigator.onLine) _showNet(false); });
+
+// ---- SERVICE WORKER ----
+if ('serviceWorker' in navigator) {
+  var swParts = [
+    "var C='ibc-v2';",
+    "self.addEventListener('install',function(e){",
+    "  e.waitUntil(caches.open(C).then(function(cache){",
+    "    return cache.addAll([self.location.href]);",
+    "  }).catch(function(){}));",
+    "  self.skipWaiting();",
+    "});",
+    "self.addEventListener('activate',function(e){",
+    "  e.waitUntil(caches.keys().then(function(keys){",
+    "    return Promise.all(keys.map(function(k){ if(k!==C)return caches.delete(k); }));",
+    "  }));",
+    "  self.clients.claim();",
+    "});",
+    "self.addEventListener('fetch',function(e){",
+    "  if(e.request.method!=='GET')return;",
+    "  e.respondWith(caches.open(C).then(function(cache){",
+    "    return cache.match(e.request).then(function(cached){",
+    "      var net=fetch(e.request).then(function(resp){",
+    "        if(resp&&resp.status===200)cache.put(e.request,resp.clone());",
+    "        return resp;",
+    "      }).catch(function(){return cached;});",
+    "      return cached||net;",
+    "    });",
+    "  }));",
+    "});"
+  ];
+  try {
+    var swBlob = new Blob([swParts.join('\n')], { type: 'application/javascript' });
+    var swURL = URL.createObjectURL(swBlob);
+    navigator.serviceWorker.register(swURL).then(function() {
+      console.log('IBC PUNCH offline pret');
+    }).catch(function(e) { console.log('SW:', e); });
+  } catch(e) { console.log('SW non supporte'); }
+}
+
+</script>
+
+<div id="netBar" style="display:none;position:fixed;top:0;left:0;right:0;z-index:99999;padding:9px 16px;text-align:center;font-size:0.82rem;font-weight:700;letter-spacing:2px;transition:all 0.3s"></div>
+</body>
+</html>
